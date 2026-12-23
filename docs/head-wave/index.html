@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="{{ version }}" hidden></marimo-version>
+    <marimo-user-config data-config="{{ user_config }}" hidden></marimo-user-config>
+    <marimo-server-token data-token="{{ server_token }}" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>head-wave</title>
+    <script type="module" crossorigin src="./assets/index-DafnX1Xx.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-B0Z9INg1.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-CUdNIagt.js">
+    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-BQ9S8nyo.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEvent-Dc9HkKI2.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-CKsE8sC1.js">
+    <link rel="modulepreload" crossorigin href="./assets/schemas-BL-NsLlF.js">
+    <link rel="modulepreload" crossorigin href="./assets/isObject-BCaOs5rp.js">
+    <link rel="modulepreload" crossorigin href="./assets/isSymbol-oX0TOjjx.js">
+    <link rel="modulepreload" crossorigin href="./assets/now-Cmx0b_zA.js">
+    <link rel="modulepreload" crossorigin href="./assets/debounce-aFmHgJZY.js">
+    <link rel="modulepreload" crossorigin href="./assets/isArrayLikeObject-DnwgSs_Z.js">
+    <link rel="modulepreload" crossorigin href="./assets/_baseMerge-CQpUq7ep.js">
+    <link rel="modulepreload" crossorigin href="./assets/objects-snlMn4yk.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-B74pBk57.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEventListener-BdZUApHd.js">
+    <link rel="modulepreload" crossorigin href="./assets/invariant-Ci2dTZ72.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-BxZgoFvi.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-B4K466FK.js">
+    <link rel="modulepreload" crossorigin href="./assets/session-DXKMv4Bs.js">
+    <link rel="modulepreload" crossorigin href="./assets/Deferred-CrTnjj37.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-DpGPGznL.js">
+    <link rel="modulepreload" crossorigin href="./assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cn-ldLVeaqm.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-BmzAqMKq.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CyYN7zJg.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-items-BBdeXCvU.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-restore-focus-B98SEiGc.js">
+    <link rel="modulepreload" crossorigin href="./assets/button-BoklZTGL.js">
+    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-rHn2EdoM.js">
+    <link rel="modulepreload" crossorigin href="./assets/check-Wea4hZ6R.js">
+    <link rel="modulepreload" crossorigin href="./assets/context-BFOBKCJB.js">
+    <link rel="modulepreload" crossorigin href="./assets/useNumberFormatter-C4-_TnkF.js">
+    <link rel="modulepreload" crossorigin href="./assets/select-BplWpfFo.js">
+    <link rel="modulepreload" crossorigin href="./assets/circle-CeQt3rdW.js">
+    <link rel="modulepreload" crossorigin href="./assets/toast-KNfsFUiB.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-DR2Z2N4w.js">
+    <link rel="modulepreload" crossorigin href="./assets/paths-CzfpItSz.js">
+    <link rel="modulepreload" crossorigin href="./assets/useLifecycle-DKSBdWUf.js">
+    <link rel="modulepreload" crossorigin href="./assets/toDate-BbJ1_N2T.js">
+    <link rel="modulepreload" crossorigin href="./assets/database-zap-CrkOvbyN.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-CeE3i3Qa.js">
+    <link rel="modulepreload" crossorigin href="./assets/arrays-BqUx5USx.js">
+    <link rel="modulepreload" crossorigin href="./assets/once-Haz_uxEL.js">
+    <link rel="modulepreload" crossorigin href="./assets/numbers-DsgsDslU.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDebounce-DMbg9X18.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-BDakodZ2.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-toast-CC89xOwH.js">
+    <link rel="modulepreload" crossorigin href="./assets/requests-yTHMxhVa.js">
+    <link rel="modulepreload" crossorigin href="./assets/uuid-k9DpjH68.js">
+    <link rel="modulepreload" crossorigin href="./assets/write-secret-modal-BiG2tahJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/plus-gbN72xHe.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-BJG-7Qob.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-HclGiUj8.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BczecT6V.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BTskHGpb.js">
+    <link rel="modulepreload" crossorigin href="./assets/capabilities-Bj3s1hGN.js">
+    <link rel="modulepreload" crossorigin href="./assets/cjs-C49f7GXV.js">
+    <link rel="modulepreload" crossorigin href="./assets/createReducer-BPvK7C_R.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Ccyblc8N.js">
+    <link rel="modulepreload" crossorigin href="./assets/marked.esm-B_3iMIUq.js">
+    <link rel="modulepreload" crossorigin href="./assets/strings-BHZPE0Mc.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BN-7G8qZ.js">
+    <link rel="modulepreload" crossorigin href="./assets/badge-DFf033uX.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CiUBikfn.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-MRn68vX1.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Bviq_Dee.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DBqBVprh.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-DueXZKz9.js">
+    <link rel="modulepreload" crossorigin href="./assets/stex-CJTNBbet.js">
+    <link rel="modulepreload" crossorigin href="./assets/useTheme-DcnXlv0_.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-DucTwMkf.js">
+    <link rel="modulepreload" crossorigin href="./assets/purify.es-CYRiAeUx.js">
+    <link rel="modulepreload" crossorigin href="./assets/cells-CzugpTQu.js">
+    <link rel="modulepreload" crossorigin href="./assets/get-DjNf4SIX.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-RyCOE8jo.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-BhJktFeI.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-icon-DFhUGBjO.js">
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-BeE1cdgM.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-B4VJJibu.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-right-DOPs2jx8.js">
+    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-VuyoeQOD.js">
+    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-B_IYTCX5.js">
+    <link rel="modulepreload" crossorigin href="./assets/hat-glasses-DVgK5i5l.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-BeYhVWvM.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-D9vyuMar.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-CLRkNgm7.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-PLkI_UfK.js">
+    <link rel="modulepreload" crossorigin href="./assets/filename-fxG7K_MU.js">
+    <link rel="modulepreload" crossorigin href="./assets/micromark-factory-space-D9Dr-k4J.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-YOKDWASO-CaoEAGJk.js">
+    <link rel="stylesheet" crossorigin href="./assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="./assets/index--sT8xf-8.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.25.1\"\napp = marimo.App(width=\"medium\")\n\n\n@app.cell\ndef _():\n    import marimo as mo\n    import numpy as np\n    import matplotlib.pyplot as plt\n\n    return mo, np, plt\n\n\n@app.cell(hide_code=True)\ndef _(mo):\n    mo.md(r\"\"\"\n    # Head Waves\n    \"\"\")\n    return\n\n\n@app.cell\ndef _(np, plt):\n    def draw_wavefront(t, v1=5.0, v2=7.0, h=30.0,\n                       direct=True, reflected=True,\n                       transmitted=True, head=True,\n                       wavelets=True):\n\n        fig, ax = plt.subplots(figsize=(10, 4))\n\n        xmax = 240\n        zmax = 60\n\n        # \u69cb\u9020\n        ax.axhspan(0, h, color=\"#f8f5e8\")\n        ax.axhspan(h, zmax, color=\"#e3e8ed\")\n        ax.axhline(h, color=\"0.3\", lw=1)\n\n        ax.plot(0, 0, \"*\", ms=12, color=\"black\",\n                clip_on=False, zorder=10)\n\n        ax.text(xmax-3, h-2, f\"{v1:.1f} km/s\", ha=\"right\")\n        ax.text(xmax-3, h+6, f\"{v2:.1f} km/s\", ha=\"right\")\n\n        # \u76f4\u63a5\u6ce2\u30fb\u53cd\u5c04\u6ce2\n        theta = np.linspace(0, np.pi/2, 1001)\n\n        x = v1*t*np.sin(theta)\n        z = v1*t*np.cos(theta)\n\n        if direct:\n            mask = z \u003C= h\n            ax.plot(x[mask], z[mask], color=\"C0\", lw=2)\n\n        if reflected:\n            zr = 2*h - z\n            mask = (zr \u003E= 0) \u0026 (zr \u003C= h)\n            ax.plot(x[mask], zr[mask], color=\"C2\", lw=2)\n\n        # \u81e8\u754c\u89d2\n        ic = np.arcsin(v1/v2)\n        xc = h*np.tan(ic)\n        tc = h/(v1*np.cos(ic))\n\n        # \u900f\u904e\u6ce2\n        if transmitted:\n            i = np.linspace(0, ic, 1001)\n            j = np.arcsin(np.clip(v2/v1*np.sin(i), 0, 1))\n\n            tb = h/(v1*np.cos(i))\n\n            x = h*np.tan(i) + v2*(t-tb)*np.sin(j)\n            z = h + v2*(t-tb)*np.cos(j)\n\n            mask = t \u003E= tb\n            ax.plot(x[mask], z[mask], color=\"C0\", lw=2)\n\n        # Head wave\n        if t \u003E= tc:\n\n            xf = xc + v2*(t-tc)\n\n            # \u5883\u754c\u9762\u4e0a\u306e\u7d20\u5143\u6ce2\n            if wavelets:\n                theta = np.linspace(0, np.pi, 301)\n\n                for xi in np.arange(xc, xf, 5.0):\n\n                    r = v1/v2*(xf-xi)\n\n                    x = xi + r*np.cos(theta)\n                    z = h - r*np.sin(theta)\n\n                    ax.plot(x, z, color=\"C3\", lw=1.5,\n                            alpha=0.2)\n\n                    ax.plot(xi, h, \".\", color=\"C3\", ms=4, alpha=0.5)\n\n\n            # \u7d20\u5143\u6ce2\u306e\u5305\u7d61\u7dda\n            if head:\n                xi = np.array([xc, xf])\n                r = v1/v2*(xf-xi)\n\n                x = xi + r*np.sin(ic)\n                z = h - r*np.cos(ic)\n\n                ax.plot(x, z, color=\"C3\", lw=2.5, alpha=0.5)\n                ax.plot(xf, h, \"o\", color=\"C3\", ms=7)\n\n        ax.set_xlim(0, xmax)\n        ax.set_ylim(zmax, 0)\n        ax.set_aspect(\"equal\")\n\n        ax.set_xlabel(\"Distance [km]\")\n        ax.set_ylabel(\"Depth [km]\")\n        ax.set_title(f\"t = {t:.1f} s\", loc=\"right\")\n\n        return fig\n\n    return (draw_wavefront,)\n\n\n@app.cell\ndef _(mo, np):\n    sl_time = mo.ui.slider(value=0, steps=np.arange(0, 500, 2)/10, show_value=True)\n    cb_direct = mo.ui.checkbox(value=True)\n    cb_reflect = mo.ui.checkbox(value=True)\n    cb_transmitted = mo.ui.checkbox(value=True)\n    cb_head = mo.ui.checkbox(value=True)\n    cb_wavelets = mo.ui.checkbox(value=True)\n    return cb_direct, cb_head, cb_reflect, cb_transmitted, cb_wavelets, sl_time\n\n\n@app.cell\ndef _(\n    cb_direct,\n    cb_head,\n    cb_reflect,\n    cb_transmitted,\n    cb_wavelets,\n    draw_wavefront,\n    sl_time,\n):\n    draw_wavefront(sl_time.value, direct=cb_direct.value, reflected=cb_reflect.value, \n                   transmitted = cb_transmitted.value, \n                  head=cb_head.value, wavelets=cb_wavelets.value)\n    return\n\n\n@app.cell(hide_code=True)\ndef _(mo, sl_time):\n    mo.md(rf\"\"\"\n    time [s] :   {sl_time}\n    \"\"\")\n    return\n\n\n@app.cell(hide_code=True)\ndef _(cb_direct, cb_head, cb_reflect, cb_transmitted, cb_wavelets, mo):\n    mo.md(rf\"\"\"\n    | \u7a2e\u985e | On/Off | \n    | :--- | :---: | \n    |\u76f4\u9054\u6ce2  |  {cb_direct}  | \n    | \u53cd\u5c04\u6ce2 | {cb_reflect}  | \n    | \u5c48\u6298\u6ce2 | {cb_transmitted} |\n    | \u7d20\u5143\u6ce2 |{cb_wavelets} |\n    |  \u30d8\u30c3\u30c9\u30a6\u30a7\u30fc\u30d6 | {cb_head}  |\n    \"\"\")\n    return\n\n\n@app.cell\ndef _():\n    return\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.25.1%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20numpy%20as%20np%0A%20%20%20%20import%20matplotlib.pyplot%20as%20plt%0A%0A%20%20%20%20return%20mo%2C%20np%2C%20plt%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_(mo)%3A%0A%20%20%20%20mo.md(r%22%22%22%0A%20%20%20%20%23%20Head%20Waves%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_(np%2C%20plt)%3A%0A%20%20%20%20def%20draw_wavefront(t%2C%20v1%3D5.0%2C%20v2%3D7.0%2C%20h%3D30.0%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20direct%3DTrue%2C%20reflected%3DTrue%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20transmitted%3DTrue%2C%20head%3DTrue%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20wavelets%3DTrue)%3A%0A%0A%20%20%20%20%20%20%20%20fig%2C%20ax%20%3D%20plt.subplots(figsize%3D(10%2C%204))%0A%0A%20%20%20%20%20%20%20%20xmax%20%3D%20240%0A%20%20%20%20%20%20%20%20zmax%20%3D%2060%0A%0A%20%20%20%20%20%20%20%20%23%20%E6%A7%8B%E9%80%A0%0A%20%20%20%20%20%20%20%20ax.axhspan(0%2C%20h%2C%20color%3D%22%23f8f5e8%22)%0A%20%20%20%20%20%20%20%20ax.axhspan(h%2C%20zmax%2C%20color%3D%22%23e3e8ed%22)%0A%20%20%20%20%20%20%20%20ax.axhline(h%2C%20color%3D%220.3%22%2C%20lw%3D1)%0A%0A%20%20%20%20%20%20%20%20ax.plot(0%2C%200%2C%20%22*%22%2C%20ms%3D12%2C%20color%3D%22black%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20clip_on%3DFalse%2C%20zorder%3D10)%0A%0A%20%20%20%20%20%20%20%20ax.text(xmax-3%2C%20h-2%2C%20f%22%7Bv1%3A.1f%7D%20km%2Fs%22%2C%20ha%3D%22right%22)%0A%20%20%20%20%20%20%20%20ax.text(xmax-3%2C%20h%2B6%2C%20f%22%7Bv2%3A.1f%7D%20km%2Fs%22%2C%20ha%3D%22right%22)%0A%0A%20%20%20%20%20%20%20%20%23%20%E7%9B%B4%E6%8E%A5%E6%B3%A2%E3%83%BB%E5%8F%8D%E5%B0%84%E6%B3%A2%0A%20%20%20%20%20%20%20%20theta%20%3D%20np.linspace(0%2C%20np.pi%2F2%2C%201001)%0A%0A%20%20%20%20%20%20%20%20x%20%3D%20v1*t*np.sin(theta)%0A%20%20%20%20%20%20%20%20z%20%3D%20v1*t*np.cos(theta)%0A%0A%20%20%20%20%20%20%20%20if%20direct%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20mask%20%3D%20z%20%3C%3D%20h%0A%20%20%20%20%20%20%20%20%20%20%20%20ax.plot(x%5Bmask%5D%2C%20z%5Bmask%5D%2C%20color%3D%22C0%22%2C%20lw%3D2)%0A%0A%20%20%20%20%20%20%20%20if%20reflected%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20zr%20%3D%202*h%20-%20z%0A%20%20%20%20%20%20%20%20%20%20%20%20mask%20%3D%20(zr%20%3E%3D%200)%20%26%20(zr%20%3C%3D%20h)%0A%20%20%20%20%20%20%20%20%20%20%20%20ax.plot(x%5Bmask%5D%2C%20zr%5Bmask%5D%2C%20color%3D%22C2%22%2C%20lw%3D2)%0A%0A%20%20%20%20%20%20%20%20%23%20%E8%87%A8%E7%95%8C%E8%A7%92%0A%20%20%20%20%20%20%20%20ic%20%3D%20np.arcsin(v1%2Fv2)%0A%20%20%20%20%20%20%20%20xc%20%3D%20h*np.tan(ic)%0A%20%20%20%20%20%20%20%20tc%20%3D%20h%2F(v1*np.cos(ic))%0A%0A%20%20%20%20%20%20%20%20%23%20%E9%80%8F%E9%81%8E%E6%B3%A2%0A%20%20%20%20%20%20%20%20if%20transmitted%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20i%20%3D%20np.linspace(0%2C%20ic%2C%201001)%0A%20%20%20%20%20%20%20%20%20%20%20%20j%20%3D%20np.arcsin(np.clip(v2%2Fv1*np.sin(i)%2C%200%2C%201))%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20tb%20%3D%20h%2F(v1*np.cos(i))%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20x%20%3D%20h*np.tan(i)%20%2B%20v2*(t-tb)*np.sin(j)%0A%20%20%20%20%20%20%20%20%20%20%20%20z%20%3D%20h%20%2B%20v2*(t-tb)*np.cos(j)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20mask%20%3D%20t%20%3E%3D%20tb%0A%20%20%20%20%20%20%20%20%20%20%20%20ax.plot(x%5Bmask%5D%2C%20z%5Bmask%5D%2C%20color%3D%22C0%22%2C%20lw%3D2)%0A%0A%20%20%20%20%20%20%20%20%23%20Head%20wave%0A%20%20%20%20%20%20%20%20if%20t%20%3E%3D%20tc%3A%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20xf%20%3D%20xc%20%2B%20v2*(t-tc)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%23%20%E5%A2%83%E7%95%8C%E9%9D%A2%E4%B8%8A%E3%81%AE%E7%B4%A0%E5%85%83%E6%B3%A2%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20wavelets%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20theta%20%3D%20np.linspace(0%2C%20np.pi%2C%20301)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20for%20xi%20in%20np.arange(xc%2C%20xf%2C%205.0)%3A%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20r%20%3D%20v1%2Fv2*(xf-xi)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20x%20%3D%20xi%20%2B%20r*np.cos(theta)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20z%20%3D%20h%20-%20r*np.sin(theta)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20ax.plot(x%2C%20z%2C%20color%3D%22C3%22%2C%20lw%3D1.5%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20alpha%3D0.2)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20ax.plot(xi%2C%20h%2C%20%22.%22%2C%20color%3D%22C3%22%2C%20ms%3D4%2C%20alpha%3D0.5)%0A%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%23%20%E7%B4%A0%E5%85%83%E6%B3%A2%E3%81%AE%E5%8C%85%E7%B5%A1%E7%B7%9A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20head%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20xi%20%3D%20np.array(%5Bxc%2C%20xf%5D)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20r%20%3D%20v1%2Fv2*(xf-xi)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20x%20%3D%20xi%20%2B%20r*np.sin(ic)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20z%20%3D%20h%20-%20r*np.cos(ic)%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20ax.plot(x%2C%20z%2C%20color%3D%22C3%22%2C%20lw%3D2.5%2C%20alpha%3D0.5)%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20ax.plot(xf%2C%20h%2C%20%22o%22%2C%20color%3D%22C3%22%2C%20ms%3D7)%0A%0A%20%20%20%20%20%20%20%20ax.set_xlim(0%2C%20xmax)%0A%20%20%20%20%20%20%20%20ax.set_ylim(zmax%2C%200)%0A%20%20%20%20%20%20%20%20ax.set_aspect(%22equal%22)%0A%0A%20%20%20%20%20%20%20%20ax.set_xlabel(%22Distance%20%5Bkm%5D%22)%0A%20%20%20%20%20%20%20%20ax.set_ylabel(%22Depth%20%5Bkm%5D%22)%0A%20%20%20%20%20%20%20%20ax.set_title(f%22t%20%3D%20%7Bt%3A.1f%7D%20s%22%2C%20loc%3D%22right%22)%0A%0A%20%20%20%20%20%20%20%20return%20fig%0A%0A%20%20%20%20return%20(draw_wavefront%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo%2C%20np)%3A%0A%20%20%20%20sl_time%20%3D%20mo.ui.slider(value%3D0%2C%20steps%3Dnp.arange(0%2C%20500%2C%202)%2F10%2C%20show_value%3DTrue)%0A%20%20%20%20cb_direct%20%3D%20mo.ui.checkbox(value%3DTrue)%0A%20%20%20%20cb_reflect%20%3D%20mo.ui.checkbox(value%3DTrue)%0A%20%20%20%20cb_transmitted%20%3D%20mo.ui.checkbox(value%3DTrue)%0A%20%20%20%20cb_head%20%3D%20mo.ui.checkbox(value%3DTrue)%0A%20%20%20%20cb_wavelets%20%3D%20mo.ui.checkbox(value%3DTrue)%0A%20%20%20%20return%20cb_direct%2C%20cb_head%2C%20cb_reflect%2C%20cb_transmitted%2C%20cb_wavelets%2C%20sl_time%0A%0A%0A%40app.cell%0Adef%20_(%0A%20%20%20%20cb_direct%2C%0A%20%20%20%20cb_head%2C%0A%20%20%20%20cb_reflect%2C%0A%20%20%20%20cb_transmitted%2C%0A%20%20%20%20cb_wavelets%2C%0A%20%20%20%20draw_wavefront%2C%0A%20%20%20%20sl_time%2C%0A)%3A%0A%20%20%20%20draw_wavefront(sl_time.value%2C%20direct%3Dcb_direct.value%2C%20reflected%3Dcb_reflect.value%2C%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20transmitted%20%3D%20cb_transmitted.value%2C%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20head%3Dcb_head.value%2C%20wavelets%3Dcb_wavelets.value)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_(mo%2C%20sl_time)%3A%0A%20%20%20%20mo.md(rf%22%22%22%0A%20%20%20%20time%20%5Bs%5D%20%3A%20%20%20%7Bsl_time%7D%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell(hide_code%3DTrue)%0Adef%20_(cb_direct%2C%20cb_head%2C%20cb_reflect%2C%20cb_transmitted%2C%20cb_wavelets%2C%20mo)%3A%0A%20%20%20%20mo.md(rf%22%22%22%0A%20%20%20%20%7C%20%E7%A8%AE%E9%A1%9E%20%7C%20On%2FOff%20%7C%20%0A%20%20%20%20%7C%20%3A---%20%7C%20%3A---%3A%20%7C%20%0A%20%20%20%20%7C%E7%9B%B4%E9%81%94%E6%B3%A2%20%20%7C%20%20%7Bcb_direct%7D%20%20%7C%20%0A%20%20%20%20%7C%20%E5%8F%8D%E5%B0%84%E6%B3%A2%20%7C%20%7Bcb_reflect%7D%20%20%7C%20%0A%20%20%20%20%7C%20%E5%B1%88%E6%8A%98%E6%B3%A2%20%7C%20%7Bcb_transmitted%7D%20%7C%0A%20%20%20%20%7C%20%E7%B4%A0%E5%85%83%E6%B3%A2%20%7C%7Bcb_wavelets%7D%20%7C%0A%20%20%20%20%7C%20%20%E3%83%98%E3%83%83%E3%83%89%E3%82%A6%E3%82%A7%E3%83%BC%E3%83%96%20%7C%20%7Bcb_head%7D%20%20%7C%0A%20%20%20%20%22%22%22)%0A%20%20%20%20return%0A%0A%0A%40app.cell%0Adef%20_()%3A%0A%20%20%20%20return%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.25.1",
+            "serverToken": "unused",
+            "config": {"ai": {"allow_provider_config": true, "custom_providers": {}, "enabled": true, "models": {"custom_models": [], "displayed_models": []}}, "completion": {"activate_on_typing": true, "auto_close_pairs": true, "copilot": false, "signature_hint_on_typing": false}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "formatting": {"line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "mcp": {"mcpServers": {}, "presets": []}, "package_management": {"manager": "pip"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "reactive_tests": true, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"browser": "default", "follow_symlink": false}, "snippets": {"custom_paths": [], "include_default_snippets": true}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>
